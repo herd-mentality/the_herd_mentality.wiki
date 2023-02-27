@@ -1,0 +1,1 @@
+Participation in Herd Mentality will require some basic Git usage.
