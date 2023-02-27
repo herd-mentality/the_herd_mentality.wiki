@@ -17,6 +17,7 @@ For further reading, see the following resources:
 * [Atlassian's Git tutorial](https://www.atlassian.com/git)
 * [Git official documentation](https://git-scm.com/docs)
 * [Oh Shit, Git!?!](https://ohshitgit.com/)
+* For more on Git branching strategy, see [Trunk Based Development](https://trunkbaseddevelopment.com/)
 
 ## Installing Git
 
