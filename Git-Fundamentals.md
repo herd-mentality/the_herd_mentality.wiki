@@ -98,10 +98,10 @@ Once your changes have been tested and are ready to go back into the master, rai
     1. Do a `git pull` on the master branch to make sure you're up to date
     2. `git checkout` to your development branch
     3. `git pull origin master` (or `git merge origin master`) to merge the master branch into your development branch
-    4. Git will alert you to merge conflicts, and in which files. Open up the files with merge conflicts and search for 'HEAD', this will bring you to any merge conflicts that git has found. See below for how merge conflicts are generally presented.
+    4. Git will alert you to merge conflicts, and in which files. Open up the files with merge conflicts and search for `'HEAD'`, this will bring you to any merge conflicts that git has found. See below for how merge conflicts are generally presented.
     5. You will need to make a decision as to whether you want to keep your branch's version, master's version, or if you want to modify the code to retain both changes.
-    6. Once you're done, make sure the <<<.. HEAD, ====, and >>>.. [commit hash] have been deleted and that the script doesn't have any errors associated with the changes. Save the file.
-    7. Commit your merge resolution: `git add -A`; `git commit -m "Resolved merge conflicts"`
+    6. Once you're done, make sure the `<<<.. HEAD`, `=====`, and `>>>.. [commit hash]` have been deleted and that the script doesn't have any errors associated with the changes. Save the file.
+    7. Stage and commit your merge resolution: `git add -A`; `git commit -m "Resolved merge conflicts"`
 
 Merge conflicts will be in the form of:
 
