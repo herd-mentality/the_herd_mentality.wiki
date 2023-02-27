@@ -96,9 +96,14 @@ Once your changes have been tested and are ready to go back into the master, rai
     * To get the hash of the commit you want to revert to, run `git log` and press Enter until you see the commit you want to revert to. Ctrl + C will quit the commit log.
 * [Merge conflicts](https://www.atlassian.com/git/tutorials/using-branches/merge-conflicts): Sometimes if you have changes in your development branch that clash with changes that have occurred on the master branch, you will run into a 'merge conflict' (essentially git doesn't know how to combine the two branches). The steps here are generally:
     1. Do a `git pull` on the master branch to make sure you're up to date
-    1. `git checkout` to your development branch
-    1. `git pull origin master` (or `git merge origin master`) to merge the master branch into your development branch
-    1. Git will alert you to merge conflicts, and in which files. Open up the files with merge conflicts and search for 'HEAD', this will bring you to any merge conflicts that git has found. Merge conflicts will be in the form of:
+    2. `git checkout` to your development branch
+    3. `git pull origin master` (or `git merge origin master`) to merge the master branch into your development branch
+    4. Git will alert you to merge conflicts, and in which files. Open up the files with merge conflicts and search for 'HEAD', this will bring you to any merge conflicts that git has found. See below for how merge conflicts are generally presented.
+    5. You will need to make a decision as to whether you want to keep your branch's version, master's version, or if you want to modify the code to retain both changes.
+    6. Once you're done, make sure the <<<.. HEAD, ====, and >>>.. [commit hash] have been deleted and that the script doesn't have any errors associated with the changes. Save the file.
+    7. Commit your merge resolution: `git add -A`; `git commit -m "Resolved merge conflicts"`
+
+Merge conflicts will be in the form of:
 
 ```
 <<<<<<< HEAD
@@ -111,11 +116,9 @@ Once your changes have been tested and are ready to go back into the master, rai
 				
 >>>>>>> [commit hash]
 ```
-[]
-    1. You will need to make a decision as to whether you want to keep your branch's version, master's version, or if you want to modify the code to retain both changes.
-    1. Once you're done, make sure the <<<.. HEAD, ====, and >>>.. [commit hash] have been deleted and that the script doesn't have any errors associated with the changes. Save the file.
-    1. Commit your merge resolution: git add -A; git commit -m "Resolved merge conflicts"
 
 ## Extras
 
 ### SSH Keys
+
+If you don't want to have to authenticate with GitHub every time you `push` or `pull`, set up SSH keys using [these instructions from GitHub](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent).
