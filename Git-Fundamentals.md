@@ -1,6 +1,6 @@
 Participation in Herd Mentality will require some basic Git usage.
 
-[Currently copied directly from the qHERD OneNote]
+[Currently copied directly from the qHERD OneNote - will need reformatting and a small rewrite]
 • Familiarity with the git workflow is required if you are going to work on development for any of the processes Quantium has handed over.
 		○ You will generally be interacting with git through the Linux Terminal, however you can also call git commands using the system() R function or can set up R's Git GUI for the projects you'll be accessing.
 		○ Saving things to git takes a few more steps than just hitting save; mainly to do with staging the files you want to modify before truly saving them to the version history. Generally, you'll want to save your file, add it to your commit staging, then commit it to the git version history tree.
