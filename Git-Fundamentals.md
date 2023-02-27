@@ -1,4 +1,26 @@
-Participation in Herd Mentality will require some basic Git usage.
+Participation in Herd Mentality will require some basic Git usage - this page aims to provide the basic knowledge required.
+
+## What is Git?
+
+Git is a widely used version control system that is useful due to its ability to revert projects to previously saved states, and to enable widespread collaboration on projects through the branching/pull request routine. Git works on the concept of a 'timeline' of saves (called commits). There is generally one 'master'/'main' timeline - however one may make any number of branches to create their own parallel version of the timeline in which they can safely add experimental features/further development.
+
+At Herd Mentality, each project will be represented in its own 'repository', which is analagous to a folder on file system. You will use Git to:
+
+* 'Clone' repositories (copy repositories to your local system);
+* Create 'branches' from the main timeline;
+* 'Commit' (save) your changes to your own timeline; and, 
+* Request to merge your timeline into the main branch by way of Pull Request
+
+For further reading, see the following resources:
+* [Atlassian's Git tutorial](https://www.atlassian.com/git)
+* [Git official documentation](https://git-scm.com/docs)
+
+## Installing Git
+
+See the [Atlassian how-to](https://www.atlassian.com/git/tutorials/install-git) page for instructions on how to install Git on your machine. If on Windows it is highly recommended that you also install Git Bash.
+
+## Quick Start
+
 
 [Currently copied directly from the qHERD OneNote - will need reformatting and a small rewrite]
 • Familiarity with the git workflow is required if you are going to work on development for any of the processes Quantium has handed over.
