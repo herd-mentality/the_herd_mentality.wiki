@@ -12,8 +12,8 @@ There is an option to prefix all commit messages with the general flavour of you
 
 # [WIP] R
 
-* Use `renv`
-* Prefer Tidyverse style guide
+* Use `renv` for package versioning/management
+* Prefer Tidyverse style guide apart - with some deviations to be expanded on later
 * Use `styler` to apply the Tidyverse style guide
 
 # [WIP] Python
