@@ -4,6 +4,6 @@ This section spotlights style guides that Herd Mentality members are encouraged 
 
 
 # R
-
+* Use `renv`
 
 # Python
