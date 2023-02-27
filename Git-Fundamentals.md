@@ -16,6 +16,7 @@ While you can interact with Git using a GUI (such as [RStudio's Git GUI](https:/
 For further reading, see the following resources:
 * [Atlassian's Git tutorial](https://www.atlassian.com/git)
 * [Git official documentation](https://git-scm.com/docs)
+* [Oh Shit, Git!?!](https://ohshitgit.com/)
 
 ## Installing Git
 
@@ -46,69 +47,74 @@ Saving things to git takes a few more steps than just hitting save; you will nee
 
 **Initial setup**
 
-Either follow the instructions above to create your own Git repository, or clone down an existing repository.
+Either follow the instructions in [Initialising a Git repository](#Initialising-a-Git-repository) to create your own Git repository, or clone down an existing repository:
 
 * `git clone [git repo URL here]`
+    * This copies down the repository from GitHub to wherever your current bash working directory is (change directories with the `cd` command). You should only need to do this once per repository (unless you are creating duplicates deliberately, e.g. for creating repo duplicates to run cron jobs).
+    * You can find the Git repository URL by clicking the 'Code' dropdown on the top of the page for that repository 
 
-		○ git clone [git repo URL here]
-			§ This clones down the repository from BitBucket to wherever your current Linux working directory is (change directories with the cd command). You should only need to do this once per repository (unless you are creating duplicates deliberately, e.g. for creating repo duplicates to run cron jobs).
-			§ Note that the git repo URL you enter here is not the same as the BitBucket link you use to view the repository in your browser. To get the proper URL, use the second icon in the left sidebar when viewing the repository in your browser:
-			
-				
-		
-		○ git checkout [branch-name]
-			§ If you ever need to switch the branch you are on, this is the command for it. By default, when cloning the repository you should be on the master/main branch.
-		○ git pull
-			§ Once in your repository, running git pull regularly is good practice. This ensures that you are up-to-date with all updates that have been made on the master branch.
-	• In general, a development workflow should start with checking out to a new working branch, making your changes and committing them to the version history of your branch, then pushing those updates back to the remote BitBucket repository. Once you are done with development, you will need to raise a Pull Request to request someone to review your changes and to have an approver merge your changes back into the master branch:
-		○ git checkout -b new-branch-name
-			§ Create a new branch and switch to it, this is where your changes will be staged until you're ready to merge them back into the master branch. Ensure you give the branch a descriptive name so it's easy to refer back to later. 
-		○ Make and save your changes in the repository.
-		○ git status
-			§ See the files that have been changed, and make sure that all the changes you've made are reflected in the list of changed files.
-		○ git add -A
-			§ Stage your changed files, a lot of flexibility in staging for you to add/remove files that will be commited.
-		○ git commit -m "[commit message here]"
-			§ Commit your staged changes, this essentially saves your changes down to the commit history of the repository, provide a succinct but descriptive commit message so you can refer back later if need be.
-		○ git push origin new-branch-name
-			§ If this is your first time pushing back to BitBucket, you will get an error message which will provide you a git command you can copy-paste into Terminal to complete your first push.
-		○ [Raise a Pull Request for your branch](onenote:#Git\Outlook\Other%20Tips&section-id={2437CAED-FD51-41DE-8618-56D998CA7CA0}&page-id={51C03E2C-820E-45F6-A475-B0C3559EAA1C}&object-id={A647DC65-1AA7-420A-ABA5-A8ABFE8E77BC}&B&base-path=https://healthgov.sharepoint.com/sites/AnalyticalDeliveryFrameworks/Shared%20Documents/Quantium%20Handover%20Notes/General%20Notes.one)
-			§ A pull request is a request to merge the development changes in your branch back into the master branch for everyone to use.
-			§ Best practice is to assign at least one reviewer who will review your changes, then merge your branch into master if all looks okay.
-	• Other possibly useful actions
-		○ Throw away your local commits and move back to a previous commit that exists in the remote repository (make sure there aren't any changes you've made that you want to keep)
-			git reset --hard [commit hash here]
-			§ To get the hash of the commit you want to revert to, run git log and press Enter until you see the commit you want to revert to. Ctrl + C will quit the commit log.
-		○ Git is a powerful version control tool. If you ever find that you need to roll back changes (or entire commits), [there will be ways to do that](https://ohshitgit.com/)
-		○ [Merge conflicts](https://www.atlassian.com/git/tutorials/using-branches/merge-conflicts): Sometimes if you have changes in your development branch that clash with changes that have occurred on the master branch, you will run into a 'merge conflict' (essentially git doesn't know how to combine the two branches). The steps here are generally:
-			§ Do a git pull on the master branch to make sure you're up to date
-			§ git checkout to your development branch
-			§ git pull origin master (or git merge origin master) to merge the master branch into your development branch
-			§ Git will alert you to merge conflicts, and in which files. In the example below, git is stating you have a merge conflict in renv.lock:
-			
-			wondar@evlchdprs02:racf_disability_vro(blue-report=)
-			└─ $ ▶ git pull origin master
-			From http://10.10.19.77:7990/scm/cov/racf_disability_vro
-			 * branch            master     -> FETCH_HEAD
-			Auto-merging renv.lock
-			CONFLICT (content): Merge conflict in renv.lock
-			Automatic merge failed; fix conflicts and then commit the result.
+**Development workflow**
 
-			§ Open up the renv.lock file, and search for 'HEAD', this will bring you to any merge conflicts that git has found. Merge conflicts will be in the form of;
+When making major changes to a repository it is highly recommended that you create a branch off `master` where you can safely test your changes before merging them back into the main branch. Note that by default after cloning or initialising a Git repository, you will be on the main/master branch.
 		
-			<<<<<<< HEAD
+* `git pull origin master` (or just `git pull`)
+    * If your repo is set up to track a remote repo (which it will be if you've followed the instructions above), this will check for any updates in the repo and will apply them to your local version
+    * Running `git pull` regularly is recommended to make sure you catch all updates to the repo
+
+* `git checkout -b [branch-name]`
+    * The `-b` flag will create a new branch with the name you provide if it does not already exist
+    * This command will also switch you to the new branch, you can verify which branch you're on by running `git status`
+
+Once you're on your new branch you may make your changes, stage, and commit them. Try to keep your commits as atomic and compartmentalised as possible - this makes things easier if you need to roll back any commit/s.
+
+* `git status`
+    * After making your changes and saving them, run this command to make sure the files you've changed have been picked up as having changes and that you're on the right branch
+
+* `git add [file/s here]`
+    * Stage one file or multiple by listing them space-separated in this command
+    * If you want to stage all files shown as changed in `git status`, run `git add -A`
+
+* `git commit -m "commit message here"`
+    * Commit your staged changes, thi saves your changes down to the commit history of the repository
+    * Provide a succinct but descriptive commit message so you can refer back later if need be
+
+* `git push`
+    * When working on a local copy of a remote repository, there is one extra step - running this will add your commits to your branch on the remote (i.e. on the GitHub-hosted version)
+    * If this is your first time pushing back to GitHub, you will get an error message which will provide you a git command you can copy-paste into the bash terminal to complete your first push. You will only have to do this once
+
+Once your changes have been tested and are ready to go back into the master, raise a pull request for a team member to review before merging.
+
+* [Raise a Pull Request for your branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request?platform=windows)
+    * A pull request is a request to merge the development changes in your branch back into the master branch for everyone to use
+    * Best practice is to assign at least one reviewer who will review your changes, then merge your branch into master if all looks okay
+
+## Other possibly useful actions
+
+* If you ever find yourself in a conundrum, Git is widely used so answers are generally only a Google search away (and generally lie on a StackOverflow page somewhere)
+    * Otherwise see [Oh Shit, Git!?!](https://ohshitgit.com/) for frequently asked questions
+* If you want to throw away your local commits and move back to a previous commit that exists in the remote repository (make sure there aren't any changes you've made that you want to keep): `git reset --hard [commit hash here]`
+    * To get the hash of the commit you want to revert to, run `git log` and press Enter until you see the commit you want to revert to. Ctrl + C will quit the commit log.
+* [Merge conflicts](https://www.atlassian.com/git/tutorials/using-branches/merge-conflicts): Sometimes if you have changes in your development branch that clash with changes that have occurred on the master branch, you will run into a 'merge conflict' (essentially git doesn't know how to combine the two branches). The steps here are generally:
+    1. Do a `git pull` on the master branch to make sure you're up to date
+    1. `git checkout` to your development branch
+    1. `git pull origin master` (or `git merge origin master`) to merge the master branch into your development branch
+    1. Git will alert you to merge conflicts, and in which files. Open up the files with merge conflicts and search for 'HEAD', this will bring you to any merge conflicts that git has found. Merge conflicts will be in the form of:
+
+```
+<<<<<<< HEAD
 			
-				*what this area of the code is in your development branch*
+*what this area of the code is in your development branch*
 				
-			=======
+=======
 			
-				*what this area of the code is in the master branch*
+*what this area of the code is in the master branch*
 				
-			>>>>>>> [commit hash]
-			
-			§ You will need to make a decision as to whether you want to keep your branch's version, master's version, or if you want to modify the code to retain both changes.
-			§ Once you're done, make sure the <<<.. HEAD, ====, and >>>.. [commit hash] have been deleted and that the script doesn't have any errors associated with the changes. Save the file.
-			§ Commit your merge resolution: git add -A; git commit -m "Resolved merge conflicts"
+>>>>>>> [commit hash]
+```
+[]
+    1. You will need to make a decision as to whether you want to keep your branch's version, master's version, or if you want to modify the code to retain both changes.
+    1. Once you're done, make sure the <<<.. HEAD, ====, and >>>.. [commit hash] have been deleted and that the script doesn't have any errors associated with the changes. Save the file.
+    1. Commit your merge resolution: git add -A; git commit -m "Resolved merge conflicts"
 
 ## Extras
 
