@@ -1,4 +1,4 @@
-Participation in Herd Mentality will require some basic Git usage - this page aims to provide the basic knowledge required.
+Participation in Herd Mentality will require some basic Git usage - this page aims to provide the instructions to get started and the general knowledge required to collaborate on projects.
 
 ## What is Git?
 
@@ -11,6 +11,8 @@ At Herd Mentality, each project will be represented in its own 'repository', whi
 * 'Commit' (save) your changes to your own timeline; and, 
 * Request to merge your timeline into the main branch by way of Pull Request
 
+While you can interact with Git using a GUI (such as [RStudio's Git GUI](https://r4ds.github.io/bookclub-mshiny/example-using-the-built-in-rstudio-git-gui..html) or [Visual Studio Code's Git GUI](https://code.visualstudio.com/docs/sourcecontrol/overview)), this page will focus on bash commands - since knowing and understanding these will also enable you to use GUI commands effectively.
+
 For further reading, see the following resources:
 * [Atlassian's Git tutorial](https://www.atlassian.com/git)
 * [Git official documentation](https://git-scm.com/docs)
@@ -19,17 +21,35 @@ For further reading, see the following resources:
 
 See the [Atlassian how-to](https://www.atlassian.com/git/tutorials/install-git) page for instructions on how to install Git on your machine. If on Windows it is highly recommended that you also install Git Bash.
 
-## Quick Start
+## Initialising a Git repository
 
+Repositories will generally be started from the herd-mentality account; however it doesn't hurt to know how to do it.
 
-[Currently copied directly from the qHERD OneNote - will need reformatting and a small rewrite]
-• Familiarity with the git workflow is required if you are going to work on development for any of the processes Quantium has handed over.
-		○ You will generally be interacting with git through the Linux Terminal, however you can also call git commands using the system() R function or can set up R's Git GUI for the projects you'll be accessing.
-		○ Saving things to git takes a few more steps than just hitting save; mainly to do with staging the files you want to modify before truly saving them to the version history. Generally, you'll want to save your file, add it to your commit staging, then commit it to the git version history tree.
-	• If you are new to git, here are a few resources that might be helpful
-		○ https://www.atlassian.com/git
-		○ https://evlchdprs02.edw.health:3939/planning_allocations/articles/vaccineModelling.html#git-usual-order-of-commands
-	• If you will not be performing development tasks, the git commands you will be using regularly are focused on downloading the repository which holds all the code, switching between different branches (versions of the code) if necessary, and pulling down updates whenever the code changes.
+**Starting a Git repository locally**
+
+This consists of setting up a folder on your system as a Git repository, then (optionally) pushing this to a remote GitHub repository.
+
+1. Open bash (Git Bash on Windows), and set your project's folder as the working directory using `cd [folder_path_here]`
+2. Initialise your working directory as a Git repository with `git init`
+3. If you want to host this repository on GitHub, [follow these instructions to create a GitHub repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository), then under the 'Quick Setup' page follow the instructions to push an existing repository  
+
+**Starting a Git repository on GitHub**
+
+This consists of creating a repository on GitHub, then cloning the empty repository to your local machine.
+
+1. [Follow these instructions to create a GitHub repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository)
+2. On the 'Quick Setup' page, follow instructions to clone the repository to your local machine
+
+## General Git workflow
+
+Saving things to git takes a few more steps than just hitting save; you will need to stage the files you want to save first, and then commit them to the Git version history. This gives you more granular control over what you include in a commit.
+
+**Initial setup**
+
+Either follow the instructions above to create your own Git repository, or clone down an existing repository.
+
+* `git clone [git repo URL here]`
+
 		○ git clone [git repo URL here]
 			§ This clones down the repository from BitBucket to wherever your current Linux working directory is (change directories with the cd command). You should only need to do this once per repository (unless you are creating duplicates deliberately, e.g. for creating repo duplicates to run cron jobs).
 			§ Note that the git repo URL you enter here is not the same as the BitBucket link you use to view the repository in your browser. To get the proper URL, use the second icon in the left sidebar when viewing the repository in your browser:
@@ -89,3 +109,7 @@ See the [Atlassian how-to](https://www.atlassian.com/git/tutorials/install-git) 
 			§ You will need to make a decision as to whether you want to keep your branch's version, master's version, or if you want to modify the code to retain both changes.
 			§ Once you're done, make sure the <<<.. HEAD, ====, and >>>.. [commit hash] have been deleted and that the script doesn't have any errors associated with the changes. Save the file.
 			§ Commit your merge resolution: git add -A; git commit -m "Resolved merge conflicts"
+
+## Extras
+
+### SSH Keys
