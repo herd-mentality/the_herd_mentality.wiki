@@ -1,5 +1,9 @@
 This section spotlights style guides that Herd Mentality members are encouraged to follow in their code and blog posts
 
+# General
+
+Documentation vs. commenting
+
 # File/Variable Naming
 
 Preference is for snake case (`snake_case`) wherever possible, otherwise the Tidyverse style guide [provides sage advice](https://style.tidyverse.org/files.html).
