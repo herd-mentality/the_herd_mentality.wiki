@@ -1,8 +1,10 @@
-Participation in Herd Mentality will require some basic Git usage - this page aims to provide the instructions to get started and the general knowledge required to collaborate on projects.
+Participation in Herd Mentality will need some basic Git usage. This page provides instructions to start collaborating on projects.
 
 ## What is Git?
 
-Git is a widely used version control system that is useful due to its ability to revert projects to previously saved states, and to enable widespread collaboration on projects through the branching/pull request routine. Git works on the concept of a 'timeline' of saves (called commits). There is generally one 'master'/'main' timeline - however one may make any number of branches to create their own parallel version of the timeline in which they can safely add experimental features/further development.
+Git is a version control system that is useful due to its ability to revert projects to previously saved states. It also enables widespread collaboration on projects through the branching/pull request routine. Git works on the concept of a 'timeline' of saves (called commits).
+
+There is generally one 'master' or 'main' timeline. However, one may make any number of parallel versions of this timeline by creating new 'branches'. It is in these branches where you can safely add experimental features/further development.
 
 At Herd Mentality, each project will be represented in its own 'repository', which is analagous to a folder on file system. You will use Git to:
 
@@ -44,7 +46,7 @@ This consists of creating a repository on GitHub, then cloning the empty reposit
 
 ## General Git workflow
 
-Saving things to git takes a few more steps than just hitting save; you will need to stage the files you want to save first, and then commit them to the Git version history. This gives you more granular control over what you include in a commit.
+Saving things to Git takes more steps than hitting the save button. You will need to stage the files you want to save first, and then commit them to the Git version history. This gives you more granular control over what you include in a commit.
 
 **Initial setup**
 
