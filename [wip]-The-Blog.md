@@ -23,7 +23,7 @@ Blog posts files are stored as .md/.mdx files in [hm_blog/data/blog](https://git
 
 ### Rendering a markdown file using R Markdown
 
-### Nested routes
+### Multi-part posts (i.e. making use of nested routes)
 
 
 ### Layouts
