@@ -27,3 +27,8 @@ Blog posts files are stored as .md/.mdx files in [hm_blog/data/blog](https://git
 
 
 ### Layouts
+
+### Author data
+
+
+### References
